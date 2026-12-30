@@ -7,7 +7,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: armosec/runner-sensor-action@1d7a4a075a47a4dc4b55595f86c6e71f065101f5 # v1
-        if: false
         continue-on-error: true
         with:
           account-id: ${{ vars.ARMO_ACCOUNT_ID }}
