@@ -6,5 +6,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # ARMO runtime protection. Keep this as the first step of the job.
+      - uses: armosec/runner-sensor-action@d0d08046389c970269370ccda10253ec34a79cad # v1
+        continue-on-error: true
+        timeout-minutes: 2
+        with:
+          account-id: ${{ vars.ARMO_ACCOUNT_ID }}
+          access-key: ${{ secrets.ARMO_ACCESS_KEY }}
       - uses: actions/checkout@v4
       - run: echo build
